@@ -1,39 +1,290 @@
 <!doctype html>
-<html lang="en" data-theme="rose"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Parallel Nations · Beyond GDP</title>
-<link rel="stylesheet" href="style.css"></head>
-<body><header><div class="logo"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" width="34" aria-hidden="true"><circle cx="18" cy="18" r="16"/><ellipse cx="18" cy="18" rx="8" ry="16" transform="rotate(30 18 18)"/><path d="M4 11L32 25M9 5L34 17M2 19L27 31"/></svg>Parallel Nations</div>
-<nav><button data-tab="atlas">Atlas</button><button data-tab="pair">Income peers</button><button data-tab="quiz">Blind comparison</button></nav>
-<div class="row"><a href="#methods">Methodology</a><select id="theme" aria-label="Color palette"><option value="plum">Lavender</option><option value="rose" selected>Rosewood</option><option value="blue">Coastal</option></select></div></header>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Parallel Nations · Beyond GDP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <svg viewBox="0 0 36 36" fill="none"
+             stroke="currentColor" stroke-width="1.6"
+             width="34" aria-hidden="true">
+            <circle cx="18" cy="18" r="16"/>
+            <ellipse cx="18" cy="18" rx="8" ry="16"
+                     transform="rotate(30 18 18)"/>
+            <path d="M4 11L32 25M9 5L34 17M2 19L27 31"/>
+        </svg>
+        Parallel Nations
+    </div>
+
+    <nav>
+        <button data-tab="atlas">Atlas</button>
+        <button data-tab="pair">Income peers</button>
+        <button data-tab="quiz">Blind comparison</button>
+    </nav>
+
+    <div class="row">
+        <a href="#methods">Methodology</a>
+    </div>
+</header>
+
 <main>
-<article id="timeline">
-<div class="row"><small>HISTORICAL ATLAS</small><span id="fresh"></span></div>
-<div class="track"><button id="animate">Play</button><output id="now" for="slider"></output><span id="first"></span><input type="range" id="slider" aria-label="Observation year" min="0" step="1"><span id="last"></span><button id="latest">Latest</button></div>
-<div id="notice" role="status"></div></article>
-<section id="atlas">
-<small>BEYOND GDP &nbsp; / &nbsp; <span class="year"></span></small>
-<div class="row"><h1>Who are your <em>closest neighbors?</em></h1><button id="gdp"></button></div>
-<p id="summary" aria-live="polite"></p>
-<div class="layout"><article>
-<div class="row"><div class="switch"><button data-view="map">World map</button><button data-view="pca">PCA</button><button data-view="umap">UMAP</button></div>
-<label>Clusters <select id="k" aria-label="Cluster count"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label></div>
-<svg id="plot" viewBox="0 0 860 438" role="img" aria-label="Interactive country clusters. Use the country menu to select any economy."></svg>
-<div class="row" id="legend"></div>
-<div class="row caption"><span id="guide"></span><span id="sil"></span></div>
-</article><aside>
-<small>COUNTRY PROFILE</small><select id="place" aria-label="Choose country"></select>
-<div id="profile"></div></aside></div>
-<article class="settings"><div class="row"><b>Compare by</b><span>Choose at least three indicators</span><button id="reset">Reset filters</button></div><div id="checks"></div><div id="changed"></div></article></section>
-<section id="pair" hidden><small>BEYOND GDP &nbsp; / &nbsp; <span class="year"></span></small><h1>Similar income. <em>Different lives.</em></h1>
-<p>Explore pairs whose GDP per person differs by at most 5% of the smaller value, ordered by the gap in life expectancy.</p><article><label>Choose a pair <select id="peers"></select></label><div id="compare"></div></article></section>
-<section id="quiz" hidden><small>THE BLIND COMPARISON &nbsp; / &nbsp; <span class="year"></span></small><h1>Where would you <em>rather live?</em></h1>
-<p>Pick a profile using four national averages. Reveal the countries and GDP per person after you choose.</p><article><div id="choices"></div><div id="reveal" aria-live="polite"></div></article></section>
-<details id="methods"><summary>Methodology &amp; sources</summary>
-<p><span id="count"></span> economies have all five values in <span class="year"></span>. Each year needs at least 150 complete economies. The slider includes only qualifying years, starting in 2000. Coverage can change over time, and the model is fitted separately each year. Movement can reflect changes in the sample or its distribution. Projection axes are not fixed across years. Missing records and aggregates are excluded. These are national averages, not individual outcomes or evidence of causation.</p>
-<p>GDP per person is adjusted for purchasing power and expressed in constant 2021 international dollars. Infant mortality is deaths before age one per 1,000 live births. Internet use is a percentage of the population. Unemployment is a modeled percentage of the labor force.</p>
-<p>GDP and infant mortality are log-transformed. All columns are standardized. K-means uses 30 initializations and seed 42. The nearest neighbors minimize Euclidean distance in the selected standardized features. Silhouette ranges from −1 to 1. Higher values indicate better separation, not a better country.</p>
-<p>Group numbers are arbitrary. Full-model groups are aligned to the preceding available year using shared economies. Within each year and cluster count, labels are matched to the five-indicator baseline by maximum membership overlap. The GDP comparison counts changes under this labeling, keeping all other selections fixed. Other indicators may still reflect wealth. PCA and UMAP project the data into three dimensions for display only. UMAP emphasizes local structure and may distort global distances.</p>
-<p id="releases"></p><div id="sources"></div>
-<p>Data adapted from World Bank World Development Indicators under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Boundaries from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Small economies absent from the map are marked at capital coordinates. Boundaries are illustrative. Charts use <a href="https://d3js.org/">D3</a>.</p></details>
-<footer>Parallel Nations &nbsp; / &nbsp; Monika Marek <span>World Development Indicators · <span class="year"></span></span></footer></main><div id="tip" hidden></div>
-<script src="d3.min.js"></script><script src="analysis.js"></script><script src="map.js"></script><script src="app.js"></script></body></html>
+
+    <article id="timeline">
+        <div class="row">
+            <small>HISTORICAL ATLAS</small>
+            <span id="fresh"></span>
+        </div>
+
+        <div class="track">
+            <button id="animate">Play</button>
+            <output id="now" for="slider"></output>
+            <span id="first"></span>
+
+            <input
+                type="range"
+                id="slider"
+                aria-label="Observation year"
+                min="0"
+                step="1"
+            >
+
+            <span id="last"></span>
+            <button id="latest">Latest</button>
+        </div>
+
+        <div id="notice" role="status"></div>
+    </article>
+
+    <section id="atlas">
+
+        <small>
+            BEYOND GDP &nbsp; / &nbsp;
+            <span class="year"></span>
+        </small>
+
+        <div class="row">
+            <h1>Who are your <em>closest neighbors?</em></h1>
+            <button id="gdp"></button>
+        </div>
+
+        <p id="summary" aria-live="polite"></p>
+
+        <div class="layout">
+
+            <article>
+
+                <div class="row">
+
+                    <div class="switch">
+                        <button data-view="map">World map</button>
+                        <button data-view="pca">PCA</button>
+                        <button data-view="umap">UMAP</button>
+                    </div>
+
+                    <label>
+                        Clusters
+                        <select id="k" aria-label="Cluster count">
+                            <option>3</option>
+                            <option>4</option>
+                            <option selected>5</option>
+                            <option>6</option>
+                            <option>7</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <svg
+                    id="plot"
+                    viewBox="0 0 860 438"
+                    role="img"
+                    aria-label="Interactive country clusters. Use the country menu to select any economy."
+                ></svg>
+
+                <div class="row" id="legend"></div>
+
+                <div class="row caption">
+                    <span id="guide"></span>
+                    <span id="sil"></span>
+                </div>
+
+            </article>
+
+            <aside>
+
+                <small>COUNTRY PROFILE</small>
+
+                <select
+                    id="place"
+                    aria-label="Choose country"
+                ></select>
+
+                <div id="profile"></div>
+
+            </aside>
+
+        </div>
+
+        <article class="settings">
+
+            <div class="row">
+                <b>Compare by</b>
+                <span>Choose at least three indicators</span>
+                <button id="reset">Reset filters</button>
+            </div>
+
+            <div id="checks"></div>
+
+            <div id="changed"></div>
+
+        </article>
+
+    </section>
+
+    <section id="pair" hidden>
+
+        <small>
+            BEYOND GDP &nbsp; / &nbsp;
+            <span class="year"></span>
+        </small>
+
+        <h1>Similar income. <em>Different lives.</em></h1>
+
+        <p>
+            Explore pairs whose GDP per person differs by at most
+            5% of the smaller value, ordered by the gap in life expectancy.
+        </p>
+
+        <article>
+
+            <label>
+                Choose a pair
+                <select id="peers"></select>
+            </label>
+
+            <div id="compare"></div>
+
+        </article>
+
+    </section>
+
+    <section id="quiz" hidden>
+
+        <small>
+            THE BLIND COMPARISON &nbsp; / &nbsp;
+            <span class="year"></span>
+        </small>
+
+        <h1>Where would you <em>rather live?</em></h1>
+
+        <p>
+            Pick a profile using four national averages.
+            Reveal the countries and GDP per person after you choose.
+        </p>
+
+        <article>
+
+            <div id="choices"></div>
+
+            <div id="reveal" aria-live="polite"></div>
+
+        </article>
+
+    </section>
+
+    <details id="methods">
+
+        <summary>Methodology &amp; sources</summary>
+
+        <p>
+            <span id="count"></span> economies have all five values
+            in <span class="year"></span>. Each year needs at least
+            150 complete economies. The slider includes only qualifying
+            years, starting in 2000. Coverage can change over time,
+            and the model is fitted separately each year.
+            Movement can reflect changes in the sample or its distribution.
+            Projection axes are not fixed across years. Missing records
+            and aggregates are excluded. National averages cannot predict
+            individual outcomes or establish causation.
+        </p>
+
+        <p>
+            GDP per person is adjusted for purchasing power and expressed
+            in constant 2021 international dollars. Infant mortality is
+            deaths before age one per 1,000 live births. Internet use
+            is a percentage of the population. Unemployment is a modeled
+            percentage of the labor force.
+        </p>
+
+        <p>
+            GDP and infant mortality are log-transformed.
+            All columns are standardized. K-means uses 30 initializations
+            and seed 42. The nearest neighbors minimize Euclidean distance
+            in the selected standardized features.
+            Silhouette ranges from −1 to 1.
+            Higher values indicate better cluster separation.
+        </p>
+
+        <p>
+            Group numbers are arbitrary. Full-model groups are aligned
+            to the preceding available year using shared economies.
+            Within each year and cluster count, labels are matched to
+            the five-indicator baseline by maximum membership overlap.
+            The GDP comparison counts changes under this labeling,
+            keeping all other selections fixed.
+            Other indicators may still reflect wealth.
+            PCA and UMAP project the data into three dimensions
+            for display only. UMAP emphasizes local structure
+            and may distort global distances.
+        </p>
+
+        <p id="releases"></p>
+
+        <div id="sources"></div>
+
+        <p>
+            Data adapted from World Bank World Development Indicators
+            under
+            <a href="https://creativecommons.org/licenses/by/4.0/">
+                CC BY 4.0
+            </a>.
+            Boundaries from
+            <a href="https://www.naturalearthdata.com/">
+                Natural Earth
+            </a>.
+            Small economies absent from the map are marked at capital
+            coordinates. Boundaries are illustrative.
+            Charts use
+            <a href="https://d3js.org/">D3</a>.
+        </p>
+
+    </details>
+
+    <footer>
+
+        Parallel Nations &nbsp; / &nbsp; Monika Marek
+
+        <span>
+            World Development Indicators ·
+            <span class="year"></span>
+        </span>
+
+    </footer>
+
+</main>
+
+<div id="tip" hidden></div>
+
+<script src="d3.min.js"></script>
+<script src="analysis.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
