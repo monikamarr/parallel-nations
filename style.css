@@ -1,20 +1,669 @@
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif;--mint:var(--accent);--edge:var(--edge2);--dim:var(--secondary)}button,select{font:inherit;color:inherit;background:var(--soft);border:1px solid var(--border);padding:8px 14px;border-radius:9px;cursor:pointer}button:hover,select:hover{border-color:var(--mint);color:var(--ink)}a,small,em{color:var(--mint)}a{text-decoration:none}a:hover{text-decoration:underline}header,.row,nav,.logo,footer,.peer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--edge);padding:16px 5%;font-size:14px}.logo{font-size:19px;font-weight:650;letter-spacing:-.6px}.logo svg{color:var(--mint)}nav button,#reset{background:none;border-color:transparent;color:var(--dim)}nav button.active,#reset{color:var(--mint)}nav button.active{background:var(--soft)}main{width:min(1240px,92%);margin:36px auto}small{font-size:11px;font-weight:700;letter-spacing:2px}h1{font:normal clamp(32px,3.7vw,54px)/1.12 Georgia;letter-spacing:-1.45px;margin:10px 0}p{color:var(--dim);margin:5px 0 22px}#gdp,.primary{background:var(--mint);color:#fff;font-weight:650;padding:11px 17px}#gdp:hover,.primary:hover{background:var(--deep)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:18px}article,aside{border:1px solid var(--edge);background:#fff;border-radius:17px;padding:22px}article{min-width:0}.switch{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:10px}.switch button{font-size:13px;background:none;color:var(--dim);border:0;padding:7px 13px}.switch .active{background:#fff;color:var(--ink)}label,.caption,.peer,#legend,.settings span,footer,#changed,details{font-size:13px;color:var(--dim)}select{color:var(--ink)}#plot{width:100%;display:block;margin:10px auto;touch-action:pan-y}#plot path,#plot circle{transition:fill .42s;cursor:pointer}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}#legend{justify-content:center;gap:16px}.caption,footer,details{border-top:1px solid var(--edge);margin-top:18px;padding-top:14px}#place{width:100%;margin:14px 0 20px;font-size:17px}.twin{font:28px Georgia;color:var(--ink);margin:6px 0}.peer{margin-top:10px;gap:4px}.peer b{color:var(--ink);font-weight:550}.other,.peer button{font-size:13px;padding:3px 7px}#profile hr{border:0;border-top:1px solid var(--edge);margin:16px 0}.settings{margin-top:18px;padding:14px 22px}#checks{display:flex;flex-wrap:wrap;gap:14px 22px;margin:8px 0}input{accent-color:var(--mint)}#checks label{cursor:pointer;color:var(--ink)}summary{font-size:15px;color:var(--ink);cursor:pointer}details p{max-width:880px;margin:15px 0}#tip{position:fixed;pointer-events:none;background:#fcfcff;color:#122134;font-size:13px;border-radius:7px;padding:8px 12px;z-index:5;max-width:230px}#peers{max-width:100%}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{padding:15px;text-align:right;border-bottom:1px solid var(--edge)}td:first-child,th:first-child{text-align:left;color:var(--dim)}th{color:var(--mint)}#reveal{margin-top:18px}#changed{margin-top:14px}.pairline{height:6px;background:var(--border);margin-top:5px;border-radius:4px}.pairline i{height:100%;display:block;border-radius:4px}
-@media(max-width:960px){.layout{grid-template-columns:1fr}nav{order:3;width:100%;justify-content:center}main{margin:22px auto}.row{gap:7px}#gdp{margin-bottom:8px}}
-@media(max-width:600px){nav{gap:0;justify-content:space-between}nav button,select,.switch button{padding:7px;font-size:12px}article,aside{padding:13px}#legend{gap:8px;font-size:11px}td,th{font-size:12px;padding:10px 3px;overflow-wrap:anywhere}table{table-layout:fixed}.primary{font-size:13px;padding:8px}.logo{font-size:16px}header a{font-size:12px}#plot{margin:16px 0}#checks{gap:7px}#peers{width:100%}}
+/* =========================
+   ROSEWOOD COLOR PALETTE
+========================= */
 
-:root{--bg:#f5f4fa;--ink:#29263f;--accent:#604c99;--deep:#493679;--secondary:#59566e;--soft:#eeebf7;--border:#ded9ed;--edge2:#e0dced}
-:root[data-theme=rose]{--bg:#faf6f5;--ink:#39272f;--accent:#883f58;--deep:#692a40;--secondary:#6c535c;--soft:#f6eaed;--border:#e7d5d9;--edge2:#eadbde}
-:root[data-theme=blue]{--bg:#f2f7fa;--ink:#16334a;--accent:#16647a;--deep:#12485d;--secondary:#465f71;--soft:#e5f0f4;--border:#cfdfe8;--edge2:#dbe6ea}
-header{background:white}article,aside{box-shadow:0 5px 20px #28244505}
-.switch .active{color:var(--accent);box-shadow:0 1px 4px #241c491a}
-#profile .twin,#checks label,select,summary,.peer b{color:var(--ink)}
-#tip{background:var(--ink);color:white}#theme{font-size:13px}
-@media(max-width:560px){header>.row a{display:none}}
-#timeline{padding:14px 22px;margin-bottom:24px}
-.track{display:flex;align-items:center;gap:16px;margin-top:8px;color:var(--dim);font-size:13px}
-#slider{min-width:50px;flex:1;cursor:pointer}
-#now{font:28px Georgia;color:var(--accent);font-variant-numeric:tabular-nums}
-#fresh,#notice{font-size:12px;color:var(--dim)}
-#animate{min-width:76px;background:var(--accent);color:#fff}
-button:disabled{opacity:.55;cursor:default}
-@media(max-width:650px){#timeline{padding:12px}.track{gap:8px}.track button{padding:7px 9px}#first,#last{display:none}#now{font-size:21px}#animate{min-width:57px}#timeline .row{gap:3px}#fresh{font-size:11px}}
+:root {
+    --bg: #faf6f5;
+    --ink: #39272f;
+    --accent: #883f58;
+    --deep: #692a40;
+    --secondary: #6c535c;
+    --soft: #f6eaed;
+    --border: #e7d5d9;
+    --edge2: #eadbde;
+}
+
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 system-ui, sans-serif;
+
+    --mint: var(--accent);
+    --edge: var(--edge2);
+    --dim: var(--secondary);
+}
+
+button,
+select {
+    font: inherit;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+button:hover,
+select:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+a,
+small,
+em {
+    color: var(--accent);
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+header,
+.row,
+nav,
+.logo,
+footer,
+.peer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================
+   HEADER AND NAVIGATION
+========================= */
+
+header {
+    background: white;
+    border-bottom: 1px solid var(--edge);
+    padding: 16px 5%;
+    font-size: 14px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.6px;
+}
+
+.logo svg {
+    color: var(--accent);
+}
+
+nav button,
+#reset {
+    background: none;
+    border-color: transparent;
+    color: var(--dim);
+}
+
+nav button.active,
+#reset {
+    color: var(--accent);
+}
+
+nav button.active {
+    background: var(--soft);
+}
+
+main {
+    width: min(1240px, 92%);
+    margin: 36px auto;
+}
+
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+small {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font: normal clamp(32px, 3.7vw, 54px)/1.12 Georgia;
+    letter-spacing: -1.45px;
+    margin: 10px 0;
+}
+
+p {
+    color: var(--dim);
+    margin: 5px 0 22px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+#gdp,
+.primary {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 650;
+    padding: 11px 17px;
+}
+
+#gdp:hover,
+.primary:hover {
+    background: var(--deep);
+    color: white;
+}
+
+
+/* =========================
+   MAIN DASHBOARD LAYOUT
+========================= */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 322px;
+    gap: 18px;
+}
+
+article,
+aside {
+    border: 1px solid var(--edge);
+    background: #fff;
+    border-radius: 17px;
+    padding: 22px;
+    box-shadow: 0 5px 20px #28244505;
+}
+
+article {
+    min-width: 0;
+}
+
+
+/* =========================
+   MAP VIEW SWITCHER
+========================= */
+
+.switch {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--soft);
+    border-radius: 10px;
+}
+
+.switch button {
+    font-size: 13px;
+    background: none;
+    color: var(--dim);
+    border: 0;
+    padding: 7px 13px;
+}
+
+.switch .active {
+    background: #fff;
+    color: var(--accent);
+    box-shadow: 0 1px 4px #241c491a;
+}
+
+label,
+.caption,
+.peer,
+#legend,
+.settings span,
+footer,
+#changed,
+details {
+    font-size: 13px;
+    color: var(--dim);
+}
+
+select {
+    color: var(--ink);
+}
+
+
+/* =========================
+   MAP AND VISUALIZATIONS
+========================= */
+
+#plot {
+    width: 100%;
+    display: block;
+    margin: 10px auto;
+    touch-action: pan-y;
+}
+
+#plot path,
+#plot circle {
+    transition: fill 0.42s;
+    cursor: pointer;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+#legend {
+    justify-content: center;
+    gap: 16px;
+}
+
+.caption,
+footer,
+details {
+    border-top: 1px solid var(--edge);
+    margin-top: 18px;
+    padding-top: 14px;
+}
+
+
+/* =========================
+   COUNTRY PROFILE
+========================= */
+
+#place {
+    width: 100%;
+    margin: 14px 0 20px;
+    font-size: 17px;
+}
+
+.twin {
+    font: 28px Georgia;
+    color: var(--ink);
+    margin: 6px 0;
+}
+
+.peer {
+    margin-top: 10px;
+    gap: 4px;
+}
+
+.peer b {
+    color: var(--ink);
+    font-weight: 550;
+}
+
+.other,
+.peer button {
+    font-size: 13px;
+    padding: 3px 7px;
+}
+
+#profile hr {
+    border: 0;
+    border-top: 1px solid var(--edge);
+    margin: 16px 0;
+}
+
+#profile .twin,
+#checks label,
+select,
+summary,
+.peer b {
+    color: var(--ink);
+}
+
+
+/* =========================
+   SIDE-BY-SIDE INDICATORS
+========================= */
+
+.metrics {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 6px 12px;
+    font-size: 13px;
+    margin: 9px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.metrics b,
+.metrics strong {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.metrics strong {
+    color: var(--accent);
+}
+
+.unit,
+.units {
+    display: block;
+    font-size: 12px;
+    color: var(--secondary);
+    font-weight: 400;
+}
+
+.units {
+    font-size: 11px;
+}
+
+
+/* =========================
+   INDICATOR FILTERS
+========================= */
+
+.settings {
+    margin-top: 18px;
+    padding: 14px 22px;
+}
+
+#checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    margin: 8px 0;
+}
+
+input {
+    accent-color: var(--accent);
+}
+
+#checks label {
+    cursor: pointer;
+    color: var(--ink);
+}
+
+#changed {
+    margin-top: 14px;
+}
+
+
+/* =========================
+   METHODOLOGY
+========================= */
+
+summary {
+    font-size: 15px;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+details p {
+    max-width: 880px;
+    margin: 15px 0;
+}
+
+
+/* =========================
+   HOVER TOOLTIP
+========================= */
+
+#tip {
+    position: fixed;
+    pointer-events: none;
+    background: var(--ink);
+    color: white;
+    font-size: 13px;
+    border-radius: 7px;
+    padding: 8px 12px;
+    z-index: 5;
+    max-width: 230px;
+}
+
+
+/* =========================
+   COMPARISON TABLES
+========================= */
+
+#peers {
+    max-width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: right;
+    border-bottom: 1px solid var(--edge);
+}
+
+td:first-child,
+th:first-child {
+    text-align: left;
+    color: var(--dim);
+}
+
+th {
+    color: var(--accent);
+}
+
+thead th {
+    background: var(--soft);
+    color: var(--deep);
+}
+
+tbody th:first-child {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+tbody td {
+    font-weight: 550;
+}
+
+tbody tr:hover {
+    background: var(--bg);
+}
+
+#reveal {
+    margin-top: 18px;
+}
+
+
+/* =========================
+   HISTORICAL TIMELINE
+========================= */
+
+#timeline {
+    padding: 14px 22px;
+    margin-bottom: 24px;
+}
+
+.track {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    color: var(--dim);
+    font-size: 13px;
+}
+
+#slider {
+    min-width: 50px;
+    flex: 1;
+    cursor: pointer;
+}
+
+#now {
+    font: 28px Georgia;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+#fresh,
+#notice {
+    font-size: 12px;
+    color: var(--dim);
+}
+
+#animate {
+    min-width: 76px;
+    background: var(--accent);
+    color: #fff;
+}
+
+
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 960px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    main {
+        margin: 22px auto;
+    }
+
+    .row {
+        gap: 7px;
+    }
+
+    #gdp {
+        margin-bottom: 8px;
+    }
+}
+
+
+/* =========================
+   MOBILE TIMELINE
+========================= */
+
+@media (max-width: 650px) {
+
+    #timeline {
+        padding: 12px;
+    }
+
+    .track {
+        gap: 8px;
+    }
+
+    .track button {
+        padding: 7px 9px;
+    }
+
+    #first,
+    #last {
+        display: none;
+    }
+
+    #now {
+        font-size: 21px;
+    }
+
+    #animate {
+        min-width: 57px;
+    }
+
+    #timeline .row {
+        gap: 3px;
+    }
+
+    #fresh {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+
+    nav {
+        gap: 0;
+        justify-content: space-between;
+    }
+
+    nav button,
+    select,
+    .switch button {
+        padding: 7px;
+        font-size: 12px;
+    }
+
+    article,
+    aside {
+        padding: 13px;
+    }
+
+    #legend {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    td,
+    th {
+        font-size: 12px;
+        padding: 10px 3px;
+        overflow-wrap: anywhere;
+    }
+
+    table {
+        table-layout: fixed;
+    }
+
+    .primary {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    header a {
+        font-size: 12px;
+    }
+
+    #plot {
+        margin: 16px 0;
+    }
+
+    #checks {
+        gap: 7px;
+    }
+
+    #peers {
+        width: 100%;
+    }
+
+    .unit {
+        font-size: 10px;
+    }
+
+    th:first-child {
+        width: 40%;
+    }
+}
+
+@media (max-width: 560px) {
+
+    header > .row a {
+        display: none;
+    }
+}
