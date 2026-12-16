@@ -1,0 +1,67 @@
+name: Refresh and publish Parallel Nations
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 10 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: parallel-nations-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      NUMBA_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - run: python -m pip install -r requirements.txt
+
+      - name: Fetch World Bank data and fit all years
+        run: python build.py --refresh
+
+      - name: Validate the complete release
+        run: |
+          python verify.py
+          node --check app.js
+          node --check analysis.js
+          mkdir public
+          cp index.html app.js style.css analysis.js map.js d3.min.js D3-LICENSE.txt public/
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publish validated site
+        id: deployment
+        uses: actions/deploy-pages@v4
